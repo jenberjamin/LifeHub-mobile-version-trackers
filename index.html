@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LifeHub OS</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+
+<link rel="manifest" href="/manifest.json">
+
+    <style>
+        :root {
+            --bg-body: #F2F0E9; /* Warm Sage-Grey Paper */
+            --text-main: #3e3831;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.8);
+            --shadow-soft: 0 10px 30px rgba(0,0,0,0.05);
+            --radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            background-color: var(--bg-body);
+            font-family: 'Red Hat Display', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header {
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+        .date {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            font-weight: 700;
+        }
+        .greeting {
+            font-size: 32px;
+            font-weight: 900;
+            margin-top: 5px;
+        }
+
+        /* GRID SYSTEM */
+        .app-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 Columns */
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* CARD DESIGN */
+        .app-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--glass-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            height: 160px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-decoration: none;
+            color: var(--text-main);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-card:active {
+            transform: scale(0.96);
+        }
+
+        /* Card Icons */
+        .icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .material-symbols-rounded { font-size: 28px; }
+
+        /* Card Text */
+        .app-name {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .app-desc {
+            font-size: 12px;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        /* COLOR THEMES (Subtle accents) */
+        .theme-hydro .icon-box { background: #e3f2fd; color: #3498db; }
+        .theme-sleep .icon-box { background: #f3e5f5; color: #8e44ad; }
+        .theme-flo .icon-box   { background: #ffebee; color: #e91e63; }
+        .theme-self .icon-box  { background: #fff8e1; color: #f1c40f; }
+        .theme-home .icon-box  { background: #e8f5e9; color: #4caf50; }
+
+        /* Full Width Card */
+        .full-width {
+            grid-column: span 2;
+            height: 120px;
+            flex-direction: row;
+            align-items: center;
+            padding: 0 25px;
+        }
+        .full-width .icon-box { margin-bottom: 0; margin-right: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="date" id="dateDisplay">MONDAY, OCT 24</div>
+        <div class="greeting" id="greetingDisplay">Hello, Jen.</div>
+    </header>
+
+    <div class="app-grid">
+        
+        <a href="LifeHub-mobile-hydration.html" class="app-card theme-hydro">
+            <div class="icon-box"><span class="material-symbols-rounded">water_drop</span></div>
+            <div>
+                <div class="app-name">Hydro</div>
+                <div class="app-desc">Hydration Tracker</div>
+            </div>
+        </a>
+
+        <a href="LifeHub-mobile-sleep.html" class="app-card theme-sleep">
+            <div class="icon-box"><span class="material-symbols-rounded">bedtime</span></div>
+            <div>
+                <div class="app-name">Sleep</div>
+                <div class="app-desc">Rest & Recovery</div>
+            </div>
+        </a>
+
+        <a href="LifeHub-mobile-flo.html" class="app-card theme-flo">
+            <div class="icon-box"><span class="material-symbols-rounded">spa</span></div>
+            <div>
+                <div class="app-name">Flo</div>
+                <div class="app-desc">Cycle Tracking</div>
+            </div>
+        </a>
+
+        <a href="LifeHub-mobile-self-upkeep.html" class="app-card theme-self">
+            <div class="icon-box"><span class="material-symbols-rounded">face</span></div>
+            <div>
+                <div class="app-name">Vanity</div>
+                <div class="app-desc">Self Care Protocols</div>
+            </div>
+        </a>
+
+        <a href="LifeHub-mobile-home-upkeep.html" class="app-card full-width theme-home">
+            <div class="icon-box"><span class="material-symbols-rounded">home_work</span></div>
+            <div>
+                <div class="app-name">Estate</div>
+                <div class="app-desc">Sanitation & Upkeep</div>
+            </div>
+        </a>
+
+    </div>
+
+    <script>
+        // 1. Date Display
+        const dateOptions = { weekday: 'long', month: 'short', day: 'numeric' };
+        document.getElementById('dateDisplay').innerText = new Date().toLocaleDateString('en-US', dateOptions);
+
+        // 2. Dynamic Greeting
+        const hour = new Date().getHours();
+        let greet = "Hello, Jen.";
+        if (hour < 12) greet = "Good Morning.";
+        else if (hour < 18) greet = "Good Afternoon.";
+        else greet = "Good Evening.";
+        document.getElementById('greetingDisplay').innerText = greet;
+        
+        // 3. Service Worker Registration (The Core Logic)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js');
+            });
+        }
+    </script>
+</body>
+</html>
